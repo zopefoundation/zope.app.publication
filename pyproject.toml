@@ -7,6 +7,73 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "zope.app.publication"
+version = "6.1.dev0"
+description = "Zope publication"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "zope.interface",
+    "zope.authentication",
+    "zope.component",
+    "zope.error",
+    "zope.browser>=1.2",
+    "zope.location",
+    "zope.publisher>=4.0.0a2",
+    "zope.traversing>=4.0.0a2",
+    "zope.i18n>=4.0.0a3",
+    "transaction>=1.1.0",
+]
+keywords = ["zope", "publication"]
+
+[project.optional-dependencies]
+test = [
+    "zope.annotation",
+    "zope.app.appsetup >= 3.14.0",
+    "zope.app.http >= 4.0",
+    "zope.app.wsgi[testlayer] >= 4.3",
+    "zope.applicationcontrol>=4.0.0a1",
+    "zope.browserpage",
+    "zope.login",
+    "zope.password",
+    "zope.principalregistry",
+    "zope.securitypolicy",
+    "zope.site>=4.0.0a1",
+    "zope.testing",
+    "zope.testrunner >= 6.4",
+    "ZODB >= 5.1",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/zope.app.publication"
+Issues = "https://github.com/zopefoundation/zope.app.publication/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zope.app.publication/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zope.app.publication"]
@@ -29,3 +96,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
